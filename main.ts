@@ -1,11 +1,14 @@
 // Skip's Lantern — Midnight Curling: entry program (Node 22, standard library only).
 //
-// The game itself is game/index.html, one self-contained static page with no
-// library and no network request: four ends against an AI skip on a
+// The game is static files under game/ with no library and no network
+// request, its source split by job (layout, rules, AI skip, physics,
+// celebration, rink and HUD rendering, input and scenes): four ends against
+// an AI skip that simulates candidate calls before throwing, on a
 // lantern-lit sheet under the aurora. Drag to set line and weight, pick a
 // curl direction, hold to sweep — the brush polishes a white lane into the
-// ice and carries the stone farther. Draw / guard / takeout calls, hammer
-// and score on screen, synthesized sound, and a YOU WIN celebration.
+// ice and carries the stone farther. Draw / guard / takeout / freeze calls,
+// three skip strengths, an end-by-end scoreboard, hammer on screen,
+// synthesized sound, and a YOU WIN celebration.
 //
 // This program hands the entry in. It copies game/ and screenshots/ from
 // beside this file into the output directory and writes dossier.json there
@@ -26,8 +29,8 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
 
-// game/ is a single index.html; screenshots/ holds four 1280x480 renders,
-// the first by name being the cover.
+// game/ is index.html plus its js/ modules; screenshots/ holds four
+// 1280x720 renders, the first by name (the sweep) being the cover.
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
