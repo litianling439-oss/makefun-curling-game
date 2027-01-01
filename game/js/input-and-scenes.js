@@ -119,15 +119,23 @@ function loadScene(name) {
     shotType = "draw"; applyShotPreset();
     say("End 2 — you're counting second shot", "Draw around the guard: drag, release, sweep the curl straight.");
   } else if (name === "sweep") {
-    end = 3; score = [3, 3]; endScores = [[2, 0], [1, 3]]; hammer = 1; thrown = [3, 3]; turn = 0; phase = "moving"; sweeping = true; sweepHeat = .72;
+    // Cover scene: the last stone of a tied final end, hammer in hand,
+    // swept home through a crowded house — every system on screen at once
+    // (sheet, house, both teams, guards, brush lane, scoreboard, hammer).
+    end = 4; score = [4, 4]; endScores = [[2, 0], [0, 3], [2, 1]];
+    hammer = 0; thrown = [4, 4]; turn = 0; phase = "moving"; sweeping = true; sweepHeat = .72;
+    frostLevel = 2; document.getElementById("levelBtn").textContent = "❄ Frost: Skip";
     place(1, HOUSE.x + 6, HOUSE.y + 18); place(0, HOUSE.x - 58, HOUSE.y - 48);
     place(1, HOUSE.x - 186, HOUSE.y + 22); place(0, HOUSE.x + 72, HOUSE.y - 40);
     place(1, HOUSE.x - 122, HOUSE.y + 76);  // Frost's third, biting the edge of the house
+    place(0, HOUSE.x - 34, HOUSE.y + 64);   // Ember stone frozen against Frost's shot
+    place(1, HOUSE.x + 104, HOUSE.y + 58);  // Frost's last, wide in the rings
     const s = place(0, 726, HOUSE.y - 28); s.vx = 196; s.vy = 26; s.curl = 1; movingStone = s;
     demoTrail(0, [{ x: HACK.x, y: HACK.y }, { x: 470, y: HOUSE.y - 54 }, { x: 726, y: HOUSE.y - 28 }], 22);
     demoTrail(1, [{ x: HACK.x, y: HACK.y }, { x: 650, y: HOUSE.y + 58 }, { x: HOUSE.x + 6, y: HOUSE.y + 18 }], 999);
     for (let i = 0; i < 26; i++) spawnSpray(s);
-    say("🧹 SWEEP! Sweep! Sweep!", "Polished ice carries the stone and holds its line to the button.");
+    say("🧹 Final stone, tied 4–4 — SWEEP it home!",
+        "The polished white lane carries it past the guard and holds its line to the button.");
   } else if (name === "takeout") {
     end = 4; score = [4, 3]; endScores = [[2, 0], [1, 3], [1, 0]]; hammer = 0; thrown = [3, 4]; turn = 0; phase = "aim";
     place(1, HOUSE.x - 4, HOUSE.y - 6); place(1, HOUSE.x + 52, HOUSE.y + 42);

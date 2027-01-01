@@ -23,7 +23,7 @@ function drawHUD() {
   ctx.font = "800 25px 'Avenir Next', system-ui"; ctx.fillStyle = "#ffffff";
   ctx.fillText("🏮 Skip's Lantern", 26, 40);
   ctx.font = "600 12.5px system-ui"; ctx.fillStyle = "#b9d6f2";
-  ctx.fillText("MIDNIGHT CURLING · 4 ENDS · SWEEP TO CARRY, CURL TO BEND", 27, 59);
+  ctx.fillText("MIDNIGHT CURLING · 4 ENDS · AI SKIP SIMULATES EVERY CALL", 27, 59);
   // scoreboard
   const bx = 742, by = 12;
   ctx.save(); ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
